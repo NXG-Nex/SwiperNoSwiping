@@ -255,7 +255,7 @@
     return out;
   }
 
-  const api = { hostOf, siteOf, sameSite, isProcessor, isLocal, isLargeSite, lookalikeBrand, isCheckoutUrl, isCardNumber,
+  const api = { PROCESSORS, hostOf, siteOf, sameSite, isProcessor, isLocal, isLargeSite, lookalikeBrand, isCheckoutUrl, isCardNumber,
     containsCard, hasAnyCard, fieldKind, NO_CARD_METHODS, isUnpackAndRun, inspectDataUri, isFakeTagManager, describe, judge };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.SkimRules = api;

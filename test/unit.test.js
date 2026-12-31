@@ -76,3 +76,36 @@ test("judging a page", () => {
   assert.deepEqual(ids("pay.shopee.com.my", [top({ host: "pay.shopee.com.my", card: {} })]), ["large-site"]);
   assert.deepEqual(ids("shopee-my.shop", [top({ host: "shopee-my.shop", password: true })]), ["lookalike"]);
 });
+
+test("Chrome: broken or misplaced messages are refused, real ones are not", () => {
+  const { isValidMessage } = require("../chrome/check-message.js");
+  const page = { tab: { id: 5 }, frameId: 0 }, popup = {};
+  const report = { url: "https://a.com/", host: "a.com", scheme: "https:", title: "", isTop: true, anon: false, password: false, card: null, processorCards: [] };
+  const ok = (m) => assert.ok(isValidMessage(m, false, page), JSON.stringify(m));
+  const bad = (m, fromPopup = false, sender = page) => assert.ok(!isValidMessage(m, fromPopup, sender), JSON.stringify(m));
+
+  // every finding the page scripts can send must get through
+  const source = ["content.js", "compat.js"].map((f) => require("node:fs").readFileSync(require("node:path").join(__dirname, "../chrome", f), "utf8")).join();
+  const ids = [...source.matchAll(/finding\("([a-z-]+)"|kind: "finding", id: "([a-z-]+)"/g)].map((m) => m[1] || m[2]);
+  assert.ok(new Set(ids).size >= 7, ids.join());
+  for (const id of ids) ok({ kind: "finding", id, detail: "evil.com" });
+  for (const host of ["[2001:db8::1]", "10.0.0.1", "my_site.evil.com", "xn--e1afmkfd.com", "localhost"]) ok({ kind: "finding", id: "card-leak", detail: host });
+  for (const m of [{ kind: "report", report }, { kind: "report", report: { ...report, card: { stripeImages: false, noCardMethod: true }, processorCards: ["js.stripe.com"] } },
+    { kind: "hello", url: "https://a.com/" }, { kind: "card", digits: "4242424242424242" }, { kind: "gone" }, { kind: "accept" }, { kind: "quiet" }, { kind: "leave" }]) ok(m);
+  for (const kind of ["get", "allow", "disallow"]) assert.ok(isValidMessage({ kind, tabId: 5, host: "pay.com" }, true, popup), kind);
+
+  for (const m of [null, undefined, 1, "card", {}, { kind: 1 }, { kind: "constructor" }, { kind: "toString" }, { kind: "hello" }, { kind: "card" }, { kind: "card", digits: "hello" }, { kind: "card", digits: 4242424242424242 },
+    { kind: "report" }, { kind: "report", report: null }, { kind: "report", report: { ...report, processorCards: "x" } }, { kind: "report", report: { ...report, card: "yes" } }, { kind: "report", report: { ...report, url: undefined } },
+    { kind: "finding", id: "made-up" }, { kind: "finding", id: "card-leak" }, { kind: "finding", id: "card-leak", detail: {} }]) bad(m);
+  bad({ kind: "allow", host: "evil.com", tabId: 5 }); bad({ kind: "get", tabId: 5 }); // only the popup may
+  bad({ kind: "allow", host: "", tabId: 5 }, true, popup); bad({ kind: "get" }, true, popup); bad({ kind: "get", tabId: -1 }, true, popup);
+  bad({ kind: "gone" }, false, {});
+});
+
+test("chrome/ has the same shared files as extension/ (run python build.py --sync)", () => {
+  const { readFileSync } = require("node:fs");
+  const read = (f) => readFileSync(require("node:path").join(__dirname, "..", f), "utf8").replace(/\r\n/g, "\n");
+  assert.equal(read("chrome/content.js"), "(function (browser) {\n" + read("extension/content.js") + "})(skimBrowser);\n");
+  for (const f of ["rules.js", "popup.js", "popup.css"]) assert.equal(read("chrome/" + f), read("extension/" + f), f);
+  assert.equal(JSON.parse(read("chrome/manifest.json")).version, JSON.parse(read("extension/manifest.json")).version);
+});

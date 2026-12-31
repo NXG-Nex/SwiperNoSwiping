@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Skim Guard</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header><div id="brand"><img src="icons/icon-128.png" alt="" width="36" height="36"><span>Skim Guard</span></div><p id="site"></p><h1 id="headline">Checking this page</h1><p id="summary"></p></header>
+<main>
+<section id="findings"></section>
+<section id="allowed" hidden><h2>Allowed to receive your card here</h2><ul></ul></section>
+<details id="contacts" hidden><summary></summary><p>These sites were contacted after you typed your card. Skim Guard did not see your card number in what was sent. Shops often use ad and analytics services, so this is normal, but encrypted data can't be checked.</p><ul></ul></details>
+<p id="theme" hidden>To colour the address bar too, choose “System theme — auto” in Add-ons and themes. Firefox can't fully restore your current theme afterwards, so Skim Guard leaves it alone.</p>
+</main>
+<footer><p id="limits" style="margin-bottom:6px">Chrome limits what Skim Guard can block. It stops most card theft, but some may only be detected after it happens. Firefox gives stronger protection.</p>Skim Guard never takes your card number and never saves it to disk.</footer>
+<script src="popup-compat.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

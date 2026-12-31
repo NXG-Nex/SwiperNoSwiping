@@ -1,8 +1,8 @@
 # Skim Guard
 
-A Firefox extension that warns about fake card forms at checkout and stops your card number being sent to unknown websites. Everything runs on your device. It has no server, no tracking, and never saves your card number.
+A Firefox and Chrome extension that warns about fake card forms at checkout and stops your card number being sent to unknown websites. Everything runs on your device. It has no server, no tracking, and never saves your card number.
 
-## Try it now
+## Try it in Firefox
 
 1. In Firefox, open `about:debugging#/runtime/this-firefox`
 2. Choose **Load Temporary Add-on** and pick `extension/manifest.json`
@@ -22,6 +22,26 @@ Firefox only keeps add-ons that Mozilla has signed. Signing is free.
 4. Upload the zip
 
 Before the first upload, you can change the `id` in `extension/manifest.json`. After that it must stay the same. Raise `version` for every new upload.
+
+## Use it in Chrome or Edge
+
+1. Open `chrome://extensions` (or `edge://extensions`) and turn on **Developer mode**
+2. Choose **Load unpacked** and pick the `chrome` folder
+3. Reload any shop pages that were already open
+
+It stays installed after a restart, as long as the folder stays where it is.
+
+The Chrome version finds the same warning signs, but its blocking is weaker. Chrome doesn't let extensions inspect a request and stop it, so Skim Guard checks from inside the page instead:
+
+| | Firefox | Chrome and Edge |
+|---|---|---|
+| Finding fake forms and hidden code | Yes | Yes |
+| Stopping you typing on a red page | Yes | Yes |
+| Blocking your card number being sent away | In the browser, where the page can't interfere | Inside the page. A skimmer built to get around it could succeed |
+| If the number is sent another way | Still checked | Sends an alert that it may have been stolen, and blocks other sites on that page from then on |
+| Address bar colours | Yes | No, the button's badge changes colour instead |
+
+Use Firefox for shopping if you can choose.
 
 ## What it does
 
@@ -52,12 +72,17 @@ Card limits, instant bank alerts, and wallets or virtual cards still matter.
 
 Payment companies, protected brands and large sites are at the top of `extension/rules.js`.
 
+## Changing the code
+
+`extension/` is the original. `python build.py` copies the shared files into `chrome/` and packs both versions into `dist/`.
+
 ## Tests
 
 ```powershell
 node --test test/unit.test.js
 python test/run_firefox.py
 python test/run_firefox.py --live
+node test/run_chrome.mjs
 ```
 
 The Firefox tests use a temporary profile and pages on your own machine that copy real skimmer techniques. `--live` opens real public pages and prints anything flagged.

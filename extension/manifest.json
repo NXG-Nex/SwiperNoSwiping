@@ -2,7 +2,7 @@
   "manifest_version": 2,
   "name": "Skim Guard - Swiper No Swiping",
   "short_name": "Skim Guard",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Warns you about fake card forms at checkout and stops your card number being sent to unknown websites. Everything stays on your device.",
   "icons": { "48": "icons/shield.svg", "96": "icons/shield.svg" },
   "permissions": ["webRequest", "webRequestBlocking", "storage", "theme", "<all_urls>"],
