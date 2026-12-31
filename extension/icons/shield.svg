@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8fb"/><stop offset="1" stop-color="#9fb4c4"/></linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfdce6"/><stop offset="1" stop-color="#6f8799"/></linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#12c8e8"/><stop offset=".5" stop-color="#b8faff"/><stop offset="1" stop-color="#12c8e8"/></linearGradient>
+  </defs>
+  <!-- ear modules -->
+  <path d="M4 36h12v24H9l-5-6zM92 36H80v24h7l5-6z" fill="#2b475b"/>
+  <path d="M7.5 42v10M88.5 42v10" stroke="#25d6f2" stroke-width="3" stroke-linecap="round"/>
+  <!-- helmet in the outline of a shield -->
+  <path d="M48 4 84 17v31c0 21-14 36-36 44C26 84 12 69 12 48V17z" fill="#122636"/>
+  <path d="M48 10 78 21v27c0 17.5-11 30-30 37.5C29 78 18 65.5 18 48V21z" fill="url(#steel)"/>
+  <path d="M48 10 78 21v27c0 17.5-11 30-30 37.5z" fill="url(#shade)"/>
+  <!-- crest -->
+  <path d="M42 8 48 6l6 2v24H42z" fill="#122636"/>
+  <path d="M48 12v13" stroke="#25d6f2" stroke-width="4" stroke-linecap="round"/>
+  <!-- visor -->
+  <path d="M12 34h72v15l-8 10H57l-9-6-9 6H20l-8-10z" fill="#122636"/>
+  <path d="M22 41h52l-4 9H57l-9-5-9 5H26z" fill="url(#glow)"/>
+  <!-- jaw vents -->
+  <path d="M40 66v8M48 63v14M56 66v8" stroke="#122636" stroke-width="4" stroke-linecap="round"/>
+</svg>
